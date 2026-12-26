@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>zpon.cash: private money on Robinhood Chain</title>
+<meta name="description" content="Get paid on Robinhood Chain without showing who got paid. One-time addresses, viewing keys and private token launches. Keys stay in your browser.">
+<meta name="theme-color" content="#191d29">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body data-tone="dark" class="opening">
+<a class="skip" href="/app.html">Skip to the app</a>
+<canvas id="cosmos" aria-hidden="true"></canvas>
+<header class="nav">
+  <a class="brand" href="#top"><img src="/icon.svg" alt="" width="28" height="28">zpon.cash</a>
+  <nav aria-label="Main"><button class="zpon" data-zpon aria-haspopup="dialog"><span>$ZPON</span></button><a class="zpon tg" href="https://t.me/zpon_cash_bot" target="_blank" rel="noreferrer" aria-label="Use TG Bot"><span><i>Use </i>TG Bot</span></a><a href="#board">Board</a><a href="#uses">Uses</a><a href="#demo">Demo</a><a href="#how">How it works</a><a href="#directory">Directory</a><a href="#limits">Limits</a><a href="/terminal.html">Terminal</a><a class="wbtn" href="/app.html">Open app</a></nav>
+</header>
+<main>
+<section id="top" class="hero">
+  <div class="hero-pin">
+    <div class="hero-copy">
+      <h1><span class="ln"><span>Private money</span></span> <span class="ln"><span><em>in plain sight</em></span></span></h1>
+      <p class="rise">Every payment lands on an address used once, so the chain never shows who got paid. An idea from Zcash, built for Robinhood Chain.</p>
+      <p class="actions rise"><a class="btn light" href="/app.html">Open app</a><a class="btn ghost" href="#uses">See what it is for</a></p>
+    </div>
+    <p class="hero-price rise" id="heroPrice" hidden></p>
+    <p class="dive-line" aria-hidden="true">On a public chain,<br>one address is<br>your whole history.</p>
+  </div>
+</section>
+
+<section id="board" class="board" aria-labelledby="boardTitle">
+  <div class="wrap">
+    <div class="board-head">
+      <div>
+        <p class="strap">20 instruments / <b>one private address</b></p>
+        <h2 id="boardTitle"><svg class="candles" viewBox="0 0 54 56" aria-hidden="true"><g fill="currentColor"><path d="M8 12h2v34H8zM26 2h2v38h-2zM44 8h2v42h-2z"/><rect x="2" y="20" width="14" height="18" rx="2" class="a"/><rect x="20" y="8" width="14" height="24" rx="2"/><rect x="38" y="16" width="14" height="26" rx="2" class="a"/></g></svg><span>Private Money <em>zpon.cash</em></span></h2>
+      </div>
+      <button class="runs" id="tour" aria-pressed="false" aria-label="Pause the tour"><span>runs on</span><span class="dial"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="29" id="dial" pathLength="100"/></svg><i class="orb"></i><b class="pp" aria-hidden="true"></b></span><span>Pons</span></button>
+    </div>
+    <div class="panel chart-panel">
+      <div class="chart-bar"><b class="wl" id="pairLogos">PONS / WETH</b><span>15m</span><span>Robinhood Chain</span><span class="src">Prices by GeckoTerminal</span></div>
+      <div class="chart-sub"><p id="ohlc" class="num"></p><p class="chip" id="chip"><i class="orb"></i><span></span></p></div>
+      <div class="chart-box"><canvas id="chart" role="img" aria-label="PONS price, last 24 hours, 15 minute candles"></canvas><p class="chart-msg" id="chartMsg" role="status">Loading prices…</p></div>
+    </div>
+    <ul class="grid" id="grid"></ul>
+  </div>
+</section>
+
+<section id="uses" class="uses" aria-labelledby="usesTitle">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="usesTitle">Who needs to know?</h2><p>Give someone your normal address and they can read your balance and every payment you ever made. Give them this one and they learn about their own payment.</p></div>
+    <div class="uses-grid">
+      <div class="use-list" role="tablist" aria-orientation="vertical" aria-label="Use cases" id="useList"></div>
+      <div class="use" id="use" role="tabpanel" tabindex="0"></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="demo-sec" aria-labelledby="demoTitle">
+  <div class="wrap demo-grid">
+    <div class="demo-copy"><h2 id="demoTitle">Dinner, settled quietly</h2><p>James owes Emma for dinner. Watch the money change hands on a phone.</p>
+      <ol id="chapters" class="chapters"></ol>
+      <p class="demo-bot"><a class="btn soft" href="https://t.me/zpon_cash_bot" target="_blank" rel="noreferrer">Open the Telegram bot</a></p>
+      <p class="fine">This is a simulation and no money moves. The addresses are real ones, made in your browser just now.</p></div>
+    <div class="phone-wrap" id="phone"></div>
+  </div>
+</section>
+
+<section id="how" class="desk" aria-labelledby="howTitle">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="howTitle">The last street</h2><p>A payment travels like any other until the final turn. That turn is worked out between two browsers and never reaches the chain.</p></div>
+    <div class="sheet how"><div id="route"></div><div class="how-go"><h3>Try it in the app</h3><p>Six use cases, each with its own tool. Keys are made in your browser and stay there until you save them.</p><p>Nothing is sent until you sign it in your wallet.</p><div class="row"><a class="btn main" href="/app.html">Open app</a><a class="btn soft" href="/app.html#receive">Get a private address</a></div></div></div>
+  </div>
+</section>
+
+<section id="directory" class="directory" aria-labelledby="dirTitle">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="dirTitle">The directory</h2><p>In 1995 Zip2 gave local businesses a listing and a spot on a map. Here is the same idea for tokens launched on Pons.</p></div>
+    <div class="dir">
+      <div class="listing">
+        <div class="dir-tools"><label class="sr" for="q">Search listings</label><input id="q" type="search" placeholder="Search by symbol or address" autocomplete="off" spellcheck="false">
+        <div class="seg" role="group" aria-label="Generation" id="gen"><button aria-pressed="true" data-g="">All</button><button aria-pressed="false" data-g="v3">v3</button><button aria-pressed="false" data-g="v2">v2</button><button aria-pressed="false" data-g="v1">v1</button></div></div>
+        <ol id="rows" class="rows"></ol>
+        <p id="dirMsg" class="dir-msg" role="status">Loading listings…</p>
+      </div>
+      <div class="map">
+        <canvas id="map" role="img" aria-label="Map of Pons listings by age and value. The same listings are in the list."></canvas>
+        <div class="card-out" id="pick" hidden></div>
+      </div>
+    </div>
+    <p class="fine">Being listed is not a recommendation. Anyone can launch on Pons, and most new tokens lose their value.</p>
+  </div>
+</section>
+
+<section id="limits" class="limits" aria-labelledby="limTitle">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="limTitle">What still shows</h2><p>Zcash can encrypt a whole payment. Robinhood Chain cannot, so this protects less. Know which parts.</p></div>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">What people can see</th><th scope="col">Normal transfer</th><th scope="col">zpon.cash</th><th scope="col">Zcash, shielded</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Who received it</th><td>Public</td><td class="ok">Hidden</td><td class="ok">Hidden</td></tr>
+        <tr><th scope="row">Who sent it</th><td>Public</td><td>Public</td><td class="ok">Hidden</td></tr>
+        <tr><th scope="row">How much</th><td>Public</td><td>Public</td><td class="ok">Hidden</td></tr>
+        <tr><th scope="row">Who deployed a token</th><td>Public</td><td class="ok">Shows Pons</td><td>Not applicable</td></tr>
+        <tr><th scope="row">Who earns its creator fees</th><td>Public</td><td>The fee wallet is public</td><td>Not applicable</td></tr>
+      </tbody></table></div>
+    <div class="notes">
+      <div><h3>Spending can undo it</h3><p>Send two one-time addresses to the same wallet or exchange and you have connected them yourself.</p></div>
+      <div><h3>Pons is not blind</h3><p>With a private launch, Pons knows which key made the request and where it came from. Only the chain does not.</p></div>
+      <div><h3>This code is unaudited</h3><p>The address maths has tests and follows ERC-5564, but nobody independent has reviewed it. Start with an amount you can lose.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="end"><div class="wrap">
+  <p class="end-line">Nobody has to know<br><em>where it landed.</em></p>
+  <p class="actions"><a class="btn light" href="/app.html">Open app</a><a class="btn ghost" href="/terminal.html">Open the terminal</a></p>
+  <p class="social"><a href="https://x.com/zponcash" target="_blank" rel="noreferrer">X</a><a href="https://t.me/zpon_cash_bot" target="_blank" rel="noreferrer">Telegram bot</a><a href="https://github.com/ZponCash" target="_blank" rel="noreferrer">GitHub</a></p>
+  <p class="fine">2026 ZPON Cash Ltd <a href="https://docs.ponsfamily.com" target="_blank" rel="noreferrer">Pons docs</a> <a href="https://eips.ethereum.org/EIPS/eip-5564" target="_blank" rel="noreferrer">ERC-5564</a></p>
+</div></footer>
+<dialog id="detail" aria-labelledby="dName"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

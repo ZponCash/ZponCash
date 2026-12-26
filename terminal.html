@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Terminal: stock tokens and Pons tokens on Robinhood Chain | zpon.cash</title>
+<meta name="description" content="Live prices, charts, trades and swaps for stock tokens and Pons launches on Robinhood Chain.">
+<meta name="theme-color" content="#10131c">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/src/terminal.css">
+</head>
+<body data-pane="chart">
+<header class="top">
+  <a class="brand" href="/" aria-label="zpon.cash home"><img src="/icon.svg" alt="" width="28" height="28"><span>zpon.cash</span></a>
+  <form class="cmd" id="cmd" role="search" autocomplete="off"><label class="sr" for="q">Command or symbol</label><kbd aria-hidden="true">/</kbd><input id="q" placeholder="Symbol, address or command, like buy NVDA 0.01" spellcheck="false" autocapitalize="off" enterkeyhint="go" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list"><ul id="sug" role="listbox" aria-label="Suggestions" hidden></ul></form>
+  <p class="clock" id="clock"></p>
+  <button class="zpon" data-zpon aria-haspopup="dialog"><span>$ZPON</span></button>
+  <a class="zpon tg" href="https://t.me/zpon_cash_bot" target="_blank" rel="noreferrer" aria-label="Use TG Bot"><span><i>Use </i>TG Bot</span></a>
+  <a class="to-app" href="/app.html">Open app</a>
+  <button class="wbtn" id="wallet">Connect wallet</button>
+</header>
+<nav class="panes" aria-label="Panels"><button data-p="markets">Markets</button><button data-p="chart">Chart</button><button data-p="trade">Trade</button></nav>
+<main class="grid">
+  <section class="markets box" aria-label="Markets">
+    <div class="seg" role="group" aria-label="Market" id="kinds"><button data-k="stock" aria-pressed="true">Stocks</button><button data-k="crypto" aria-pressed="false">Crypto</button><button data-k="pons" aria-pressed="false">Pons</button></div>
+    <div class="mhead"><button data-s="symbol">Name</button><button data-s="price">Price</button><button data-s="change">24h</button><button data-s="vol" aria-pressed="true" title="24 hour volume in the busiest pool">Volume</button></div>
+    <ul id="mrows"></ul><p class="msg" id="mmsg" role="status">Loading markets…</p>
+  </section>
+  <section class="center">
+    <div class="quote box"><div class="q-id"><div id="qlogo"></div><div><h1 id="sym">…</h1><p id="qname"></p></div></div><p class="q-price"><b id="px">…</b><span id="chg"></span></p><dl id="qstats"></dl></div>
+    <div class="chart box">
+      <div class="cbar"><div class="seg" role="group" aria-label="View" id="views"><button data-v="chart" aria-pressed="true">Chart</button><button data-v="heat" aria-pressed="false">Heatmap</button></div>
+        <div class="seg" role="group" aria-label="Interval" id="frames"></div><div class="seg tog" role="group" aria-label="Overlays" id="over"><button data-o="ma" aria-pressed="true">Averages</button><button data-o="line" aria-pressed="false">Line</button></div><p id="ohlc" class="num"></p></div>
+      <div class="cbox"><canvas id="chart" tabindex="0" role="img" aria-label="Price chart. Use left and right arrows to pan, plus and minus to zoom."></canvas><div id="heat" hidden></div><p class="msg over" id="cmsg" role="status">Loading chart…</p></div>
+    </div>
+    <div class="lower box">
+      <div class="tabs" role="tablist" aria-label="Activity"><button role="tab" data-t="tape" id="lt-tape" aria-controls="low" aria-selected="true">Trades</button><button role="tab" data-t="hold" id="lt-hold" aria-controls="low" aria-selected="false" tabindex="-1">Holdings</button><button role="tab" data-t="mine" id="lt-mine" aria-controls="low" aria-selected="false" tabindex="-1">My orders</button><button role="tab" data-t="new" id="lt-new" aria-controls="low" aria-selected="false" tabindex="-1">New on Pons</button></div>
+      <div id="low" role="tabpanel" aria-labelledby="lt-tape" tabindex="0"></div>
+    </div>
+  </section>
+  <section class="side box" aria-label="Trade"><form id="ticket" novalidate></form></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/src/terminal.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+.w-dlg{margin:auto;border:0;padding:0;width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;border-radius:18px;background:#f7f8f5;color:#191d29;font:400 16px/1.5 "Instrument Sans Variable",system-ui,sans-serif}
+.w-dlg::backdrop{background:rgba(12,14,22,.66);backdrop-filter:blur(7px)}
+.w-in{padding:24px;display:flex;flex-direction:column;gap:12px}.w-in h3{font:400 32px/1.05 "Instrument Serif",serif}.w-in p{color:#4d5468;margin:0}
+.w-addr{font:500 14px/1.5 "Geist Mono Variable",monospace!important;word-break:break-all}.w-err{color:#9a2f22!important;font-weight:500}
+.w-opt{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border:0;border-radius:13px;background:rgba(40,89,194,.09);text-align:left;cursor:pointer;color:inherit;font:inherit;transition:background .2s}.w-opt:hover{background:rgba(40,89,194,.18)}.w-opt img,.w-opt i{width:30px;height:30px;border-radius:8px;background:#fff}.w-opt span{color:#2859c2;font-weight:600;font-size:14.5px}
+.w-row{display:flex;flex-wrap:wrap;gap:8px}.w-btn{border:0;cursor:pointer;color:inherit;font:600 14.5px "Instrument Sans Variable",sans-serif;text-decoration:none;padding:11px 15px;border-radius:11px;background:rgba(25,29,41,.08);text-align:center}.w-btn:hover{background:rgba(25,29,41,.15)}.w-btn.main{background:#2859c2;color:#fff}

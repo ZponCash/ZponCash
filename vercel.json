@@ -1,0 +1,16 @@
+{
+  "framework": "vite",
+  "cleanUrls": true,
+  "redirects": [{ "source": "/:path*", "has": [{ "type": "host", "value": "www.zpon.cash" }], "destination": "https://zpon.cash/:path*", "permanent": true }],
+  "rewrites": [
+    { "source": "/pons/:path*", "destination": "https://launchapi.ponsfamily.com/:path*" },
+    { "source": "/dex/:path*", "destination": "https://api.dexscreener.com/:path*" },
+    { "source": "/gecko/:path*", "destination": "/api/gecko?path=:path*" },
+    { "source": "/rpc", "destination": "https://rpc.mainnet.chain.robinhood.com/" }
+  ],
+  "headers": [{ "source": "/(.*)", "headers": [
+    { "key": "X-Content-Type-Options", "value": "nosniff" },
+    { "key": "X-Frame-Options", "value": "DENY" },
+    { "key": "Referrer-Policy", "value": "no-referrer" }
+  ] }]
+}
