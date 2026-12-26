@@ -1,7 +1,7 @@
 {
   "framework": "vite",
   "cleanUrls": true,
-  "redirects": [{ "source": "/:path*", "has": [{ "type": "host", "value": "www.zpon.cash" }], "destination": "https://zpon.cash/:path*", "permanent": true }],
+  "redirects": [{ "source": "/", "has": [{ "type": "host", "value": "www.zpon.cash" }], "destination": "https://zpon.cash/", "permanent": true }, { "source": "/:path*", "has": [{ "type": "host", "value": "www.zpon.cash" }], "destination": "https://zpon.cash/:path*", "permanent": true }],
   "rewrites": [
     { "source": "/pons/:path*", "destination": "https://launchapi.ponsfamily.com/:path*" },
     { "source": "/dex/:path*", "destination": "https://api.dexscreener.com/:path*" },
